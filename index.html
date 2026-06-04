@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mascot Motion Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"
+    ></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="stage-section" aria-label="Mascot animation stage">
+        <div class="stage" id="motionStage">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <div class="orbit orbit-one" aria-hidden="true"></div>
+          <div class="orbit orbit-two" aria-hidden="true"></div>
+          <div class="orbit orbit-three" aria-hidden="true"></div>
+
+          <button
+            class="mascot mascot-a"
+            type="button"
+            data-mascot="a"
+            aria-label="Animate A mascot"
+          >
+            <span class="mascot-shell">
+              <img src="mascots/a.jpg" alt="" />
+            </span>
+          </button>
+
+          <button
+            class="mascot mascot-sun"
+            type="button"
+            data-mascot="sun"
+            aria-label="Animate sun mascot"
+          >
+            <span class="mascot-shell">
+              <img src="mascots/sun.jpg" alt="" />
+            </span>
+          </button>
+
+          <button
+            class="mascot mascot-tassel"
+            type="button"
+            data-mascot="tassel"
+            aria-label="Animate tassel mascot"
+          >
+            <span class="mascot-shell">
+              <img src="mascots/tassel.jpg" alt="" />
+            </span>
+          </button>
+
+          <button
+            class="mascot mascot-hand"
+            type="button"
+            data-mascot="hand"
+            aria-label="Animate hand mascot"
+          >
+            <span class="mascot-shell">
+              <img src="mascots/hand.jpg" alt="" />
+            </span>
+          </button>
+
+          <button
+            class="mascot mascot-palm"
+            type="button"
+            data-mascot="palm"
+            aria-label="Animate palm mascot"
+          >
+            <span class="mascot-shell">
+              <img src="mascots/palm.jpg" alt="" />
+            </span>
+          </button>
+
+          <button
+            class="mascot mascot-megaphone"
+            type="button"
+            data-mascot="megaphone"
+            aria-label="Animate megaphone mascot"
+          >
+            <span class="mascot-shell">
+              <img src="mascots/megaphone.jpg" alt="" />
+            </span>
+          </button>
+
+          <button
+            class="mascot mascot-spark"
+            type="button"
+            data-mascot="spark"
+            aria-label="Animate spark mascot"
+          >
+            <span class="mascot-shell">
+              <img src="mascots/spark.jpg" alt="" />
+            </span>
+          </button>
+
+          <div class="scroll-meter" aria-hidden="true">
+            <span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="parade-section" aria-label="Mascot parade">
+        <div class="parade-track parade-track-one" aria-hidden="true">
+          <img src="mascots/a.jpg" alt="" />
+          <img src="mascots/sun.jpg" alt="" />
+          <img src="mascots/tassel.jpg" alt="" />
+          <img src="mascots/hand.jpg" alt="" />
+          <img src="mascots/palm.jpg" alt="" />
+          <img src="mascots/megaphone.jpg" alt="" />
+          <img src="mascots/spark.jpg" alt="" />
+          <img src="mascots/a.jpg" alt="" />
+        </div>
+        <div class="parade-track parade-track-two" aria-hidden="true">
+          <img src="mascots/spark.jpg" alt="" />
+          <img src="mascots/megaphone.jpg" alt="" />
+          <img src="mascots/palm.jpg" alt="" />
+          <img src="mascots/hand.jpg" alt="" />
+          <img src="mascots/tassel.jpg" alt="" />
+          <img src="mascots/sun.jpg" alt="" />
+          <img src="mascots/a.jpg" alt="" />
+          <img src="mascots/spark.jpg" alt="" />
+        </div>
+      </section>
+
+      <section class="finale-section" aria-label="Mascot finale">
+        <div class="finale-orbit" aria-hidden="true">
+          <img class="finale-image finale-a" src="mascots/a.jpg" alt="" />
+          <img class="finale-image finale-sun" src="mascots/sun.jpg" alt="" />
+          <img
+            class="finale-image finale-tassel"
+            src="mascots/tassel.jpg"
+            alt=""
+          />
+          <img class="finale-image finale-hand" src="mascots/hand.jpg" alt="" />
+          <img class="finale-image finale-palm" src="mascots/palm.jpg" alt="" />
+          <img
+            class="finale-image finale-megaphone"
+            src="mascots/megaphone.jpg"
+            alt=""
+          />
+          <img
+            class="finale-image finale-spark"
+            src="mascots/spark.jpg"
+            alt=""
+          />
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
