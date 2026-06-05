@@ -6,22 +6,19 @@ window.addEventListener("load", () => {
 
   const gsap = window.gsap;
   const ScrollTrigger = window.ScrollTrigger;
-  const meter = document.querySelector(".scroll-meter span");
+  const orbitalRings = gsap.utils.toArray(".orbit");
   const mascotButtons = gsap.utils.toArray(".mascot");
+  const paradeImages = gsap.utils.toArray(".parade-track img");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   gsap.registerPlugin(ScrollTrigger);
 
-  const colorMap = {
-    a: "#d93232",
-    sun: "#f7b731",
-    tassel: "#1378bf",
-    hand: "#ef5da8",
-    palm: "#1d9b6c",
-    megaphone: "#d93232",
-    spark: "#f7b731",
-  };
+  const brandColors = ["#78BE20", "#00A3E0", "#FF7F32", "#747474", "#AF674B", "#4AB7C4", "#E74973"];
+  const mascotEffectColors = new Map();
 
+  randomizeOrbitalRings();
+  assignMascotEffectColors();
+  randomizeStagePositions();
   gsap.set(mascotButtons, { autoAlpha: 0, scale: 0.82, y: 24 });
 
   gsap.timeline({ defaults: { ease: "power3.out" } }).to(
@@ -51,6 +48,81 @@ window.addEventListener("load", () => {
     button.addEventListener("click", () => clickMascot(type, button, img));
   });
 
+  function randomizeStagePositions() {
+    const stageRect = stage.getBoundingClientRect();
+    const stageWidth = stageRect.width || window.innerWidth;
+    const stageHeight = stageRect.height || window.innerHeight;
+    const centerX = stageWidth / 2;
+    const centerY = stageHeight / 2;
+    const radiusX = stageWidth * (stageWidth < 760 ? 0.34 : 0.36);
+    const radiusY = stageHeight * (stageWidth < 760 ? 0.34 : 0.31);
+    const safeBottom = Math.max(72, stageHeight * 0.11);
+    const angleOffset = gsap.utils.random(0, Math.PI * 2);
+    const slots = mascotButtons.map((_, index) => {
+      const angle = angleOffset + (Math.PI * 2 * index) / mascotButtons.length + gsap.utils.random(-0.28, 0.28);
+
+      return {
+        x: centerX + Math.cos(angle) * radiusX + gsap.utils.random(-36, 36),
+        y: centerY + Math.sin(angle) * radiusY + gsap.utils.random(-28, 28),
+        rotation: gsap.utils.random(-15, 15),
+      };
+    });
+
+    gsap.utils.shuffle(slots);
+
+    mascotButtons.forEach((button, index) => {
+      const size = button.offsetWidth || 140;
+      const slot = slots[index];
+      const left = clamp(14, stageWidth - size - 14, slot.x - size / 2);
+      const top = clamp(18, stageHeight - size - safeBottom, slot.y - size / 2);
+
+      gsap.set(button, {
+        left,
+        top,
+        rotation: slot.rotation,
+      });
+    });
+  }
+
+  function randomizeOrbitalRings() {
+    const stageRect = stage.getBoundingClientRect();
+    const stageWidth = stageRect.width || window.innerWidth;
+    const stageHeight = stageRect.height || window.innerHeight;
+    const minDimension = Math.min(stageWidth, stageHeight);
+    const minSize = minDimension * 0.34;
+    const maxSize = Math.min(stageWidth * 0.94, stageHeight * 1.34);
+    const ringColors = gsap.utils.shuffle([...brandColors]);
+
+    orbitalRings.forEach((ring, index) => {
+      const progress = orbitalRings.length === 1 ? 0 : index / (orbitalRings.length - 1);
+      const baseSize = minSize + (maxSize - minSize) * (1 - progress);
+      const ringSize = clamp(minSize, maxSize, baseSize + gsap.utils.random(-28, 28));
+      const ringColor = ringColors[index % ringColors.length];
+
+      gsap.set(ring, {
+        width: ringSize,
+        height: ringSize,
+        xPercent: -50,
+        yPercent: -50,
+        borderColor: ringColor,
+        borderWidth: gsap.utils.random(1, 2.8),
+        borderStyle: index % 2 === 0 ? "solid" : "dashed",
+        color: ringColor,
+        opacity: gsap.utils.random(0.34, 0.58),
+      });
+    });
+  }
+
+  function assignMascotEffectColors() {
+    const colors = gsap.utils.shuffle([...brandColors]);
+
+    mascotButtons.forEach((button, index) => {
+      const color = colors[index % colors.length];
+      mascotEffectColors.set(button.dataset.mascot, color);
+      gsap.set(button, { color });
+    });
+  }
+
   function runIdleLoops() {
     const loopSettings = {
       a: { y: -10, rotate: 2, duration: 2.3 },
@@ -76,9 +148,24 @@ window.addEventListener("load", () => {
       });
     });
 
-    gsap.to(".orbit-one", { rotation: 360, duration: 58, repeat: -1, ease: "none" });
-    gsap.to(".orbit-two", { rotation: -360, duration: 42, repeat: -1, ease: "none" });
-    gsap.to(".orbit-three", { scale: 1.12, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" });
+    orbitalRings.forEach((ring, index) => {
+      const direction = index % 2 === 0 ? 360 : -360;
+
+      gsap.to(ring, {
+        rotation: direction,
+        duration: gsap.utils.random(36, 72),
+        repeat: -1,
+        ease: "none",
+      });
+
+      gsap.to(ring, {
+        scale: gsap.utils.random(0.96, 1.07),
+        duration: gsap.utils.random(2.5, 4.8),
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+    });
   }
 
   function buildScrollTimelines() {
@@ -88,13 +175,19 @@ window.addEventListener("load", () => {
         start: "top top",
         end: "bottom bottom",
         scrub: 1,
-        onUpdate: (self) => gsap.to(meter, { scaleX: self.progress, duration: 0.12, overwrite: true }),
       },
     });
 
     stageTimeline
-      .to(".orbit-one", { scale: 0.72, borderColor: "rgba(217, 50, 50, 0.35)", duration: 1 }, 0)
-      .to(".orbit-two", { scale: 1.34, borderColor: "rgba(19, 120, 191, 0.35)", duration: 1 }, 0)
+      .to(
+        orbitalRings,
+        {
+          scale: (index) => 0.78 + index * 0.065,
+          opacity: (index) => 0.24 + index * 0.045,
+          duration: 1,
+        },
+        0,
+      )
       .to(".mascot-a", { x: "1vw", y: "-3vh", scale: 1.22, rotation: 0, duration: 1 }, 0)
       .to(".mascot-sun", { x: "-22vw", y: "18vh", rotation: 170, duration: 1 }, 0)
       .to(".mascot-spark", { x: "26vw", y: "14vh", rotation: -95, duration: 1 }, 0)
@@ -124,22 +217,11 @@ window.addEventListener("load", () => {
       .to(".mascot-palm", { x: "-33vw", y: "30vh", scale: 0.9, rotation: 10, duration: 1 }, 3)
       .to(".mascot-megaphone", { x: "32vw", y: "29vh", scale: 0.92, rotation: -12, duration: 1 }, 3);
 
-    gsap.to(".parade-track-one", {
-      xPercent: -36,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".parade-section",
-        start: "top bottom",
-        end: "bottom top",
-        scrub: true,
-      },
-    });
-
     gsap.fromTo(
-      ".parade-track-two",
-      { xPercent: -34 },
+      ".parade-track-one",
+      { xPercent: 8 },
       {
-        xPercent: 8,
+        xPercent: -58,
         ease: "none",
         scrollTrigger: {
           trigger: ".parade-section",
@@ -150,28 +232,62 @@ window.addEventListener("load", () => {
       },
     );
 
-    gsap
-      .timeline({
+    gsap.fromTo(
+      ".parade-track-two",
+      { xPercent: -46 },
+      {
+        xPercent: 18,
+        ease: "none",
         scrollTrigger: {
-          trigger: ".finale-section",
-          start: "top 72%",
-          end: "bottom bottom",
-          scrub: 1,
+          trigger: ".parade-section",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
         },
-      })
-      .from(".finale-image", {
-        x: () => gsap.utils.random(-260, 260),
-        y: () => gsap.utils.random(-210, 210),
-        rotation: () => gsap.utils.random(-120, 120),
-        scale: 0.45,
-        autoAlpha: 0,
-        stagger: 0.05,
-        duration: 1,
-        ease: "power2.out",
-      })
-      .to(".finale-orbit", { rotation: 70, duration: 1 }, 0)
-      .to(".finale-sun", { rotation: 520, duration: 1 }, 0)
-      .to(".finale-spark", { rotation: -420, scale: 1.18, duration: 1 }, 0);
+      },
+    );
+
+    gsap.set(paradeImages, {
+      y: () => gsap.utils.random(-34, 34),
+      rotation: () => gsap.utils.random(-18, 18),
+      scale: () => gsap.utils.random(0.86, 1.12),
+    });
+
+    const bounceTweens = paradeImages.map((image, index) =>
+      gsap.to(image, {
+        x: () => gsap.utils.random(-28, 28),
+        y: () => gsap.utils.random(-86, 86),
+        rotation: () => gsap.utils.random(-28, 28),
+        scale: () => gsap.utils.random(0.82, 1.2),
+        duration: () => gsap.utils.random(0.7, 1.55),
+        delay: index * 0.025,
+        ease: "sine.inOut",
+        repeat: -1,
+        repeatRefresh: true,
+        yoyo: true,
+        paused: true,
+      }),
+    );
+
+    ScrollTrigger.create({
+      trigger: ".parade-section",
+      start: "top 82%",
+      end: "bottom top",
+      onEnter: () => toggleParadeBounce(bounceTweens, true),
+      onEnterBack: () => toggleParadeBounce(bounceTweens, true),
+      onLeave: () => toggleParadeBounce(bounceTweens, false),
+      onLeaveBack: () => toggleParadeBounce(bounceTweens, false),
+    });
+  }
+
+  function toggleParadeBounce(tweens, shouldPlay) {
+    tweens.forEach((tween) => {
+      if (shouldPlay) {
+        tween.play();
+      } else {
+        tween.pause();
+      }
+    });
   }
 
   function hoverMascot(type, img) {
@@ -251,10 +367,14 @@ window.addEventListener("load", () => {
     clickTimelines[type]();
 
     if (type === "megaphone") {
-      soundWave(button);
+      soundWave(button, getEffectColor(type));
     } else {
-      burst(button, colorMap[type], type === "spark" ? 18 : 12);
+      burst(button, getEffectColor(type), type === "spark" ? 18 : 12);
     }
+  }
+
+  function getEffectColor(type) {
+    return mascotEffectColors.get(type) || gsap.utils.random(brandColors);
   }
 
   function burst(button, color, count) {
@@ -283,13 +403,14 @@ window.addEventListener("load", () => {
     });
   }
 
-  function soundWave(button) {
+  function soundWave(button, color) {
     const origin = getButtonCenter(button);
     const waves = [];
 
     for (let index = 0; index < 4; index += 1) {
       const wave = document.createElement("span");
       wave.className = "sound-wave";
+      wave.style.setProperty("--wave-color", color);
       wave.style.left = `${origin.x}px`;
       wave.style.top = `${origin.y}px`;
       stage.appendChild(wave);
@@ -320,5 +441,10 @@ window.addEventListener("load", () => {
       x: rect.left + rect.width / 2 - stageRect.left,
       y: rect.top + rect.height / 2 - stageRect.top,
     };
+  }
+
+  function clamp(min, max, value) {
+    const safeMax = Math.max(min, max);
+    return Math.min(Math.max(value, min), safeMax);
   }
 });

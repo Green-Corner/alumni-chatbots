@@ -2,11 +2,13 @@
   --ink: #161616;
   --muted: #707070;
   --line: rgba(22, 22, 22, 0.11);
-  --red: #d93232;
-  --blue: #1378bf;
-  --gold: #f7b731;
-  --green: #1d9b6c;
-  --pink: #ef5da8;
+  --green: #78BE20;
+  --blue: #00A3E0;
+  --orange: #FF7F32;
+  --gray: #747474;
+  --copper: #AF674B;
+  --teal: #4AB7C4;
+  --pink: #E74973;
 }
 
 * {
@@ -66,31 +68,59 @@ button {
 }
 
 .orbit {
+  --orbit-size: min(72vw, 780px);
+  --orbit-stroke: 1px;
   position: absolute;
   z-index: 1;
   left: 50%;
   top: 50%;
-  border: 1px solid rgba(22, 22, 22, 0.18);
+  width: var(--orbit-size);
+  border: var(--orbit-stroke) solid currentColor;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
+  aspect-ratio: 1;
+  color: var(--blue);
+  opacity: 0.46;
+  will-change: transform, width, opacity;
 }
 
 .orbit-one {
-  width: min(72vw, 780px);
-  aspect-ratio: 1;
+  --orbit-size: min(82vw, 900px);
+  color: var(--green);
 }
 
 .orbit-two {
-  width: min(52vw, 560px);
-  aspect-ratio: 1;
+  --orbit-size: min(72vw, 790px);
   border-style: dashed;
+  color: var(--blue);
 }
 
 .orbit-three {
-  width: min(34vw, 360px);
-  aspect-ratio: 1;
-  border-color: rgba(217, 50, 50, 0.28);
+  --orbit-size: min(63vw, 690px);
+  color: var(--orange);
+}
+
+.orbit-four {
+  --orbit-size: min(54vw, 590px);
+  border-style: dashed;
+  color: var(--gray);
+}
+
+.orbit-five {
+  --orbit-size: min(45vw, 500px);
+  color: var(--copper);
+}
+
+.orbit-six {
+  --orbit-size: min(36vw, 400px);
+  border-style: dashed;
+  color: var(--teal);
+}
+
+.orbit-seven {
+  --orbit-size: min(27vw, 300px);
+  color: var(--pink);
 }
 
 .mascot {
@@ -146,7 +176,6 @@ button {
 
 .mascot img {
   object-fit: contain;
-  mix-blend-mode: multiply;
   filter: drop-shadow(0 16px 16px rgba(0, 0, 0, 0.12));
   transform-origin: center;
   user-select: none;
@@ -157,69 +186,49 @@ button {
   --size: clamp(108px, 15vw, 212px);
   left: 44%;
   top: 40%;
-  color: var(--red);
+  color: var(--green);
 }
 
 .mascot-sun {
   --size: clamp(86px, 10vw, 138px);
   left: 71%;
   top: 13%;
-  color: var(--gold);
+  color: var(--blue);
 }
 
 .mascot-tassel {
   --size: clamp(104px, 13vw, 184px);
   left: 19%;
   top: 37%;
-  color: var(--blue);
+  color: var(--orange);
 }
 
 .mascot-hand {
   --size: clamp(94px, 11vw, 152px);
   left: 73%;
   top: 55%;
-  color: var(--pink);
+  color: var(--gray);
 }
 
 .mascot-palm {
   --size: clamp(120px, 16vw, 218px);
   left: 9%;
   top: 61%;
-  color: var(--green);
+  color: var(--copper);
 }
 
 .mascot-megaphone {
   --size: clamp(124px, 16vw, 224px);
   left: 56%;
   top: 68%;
-  color: var(--red);
+  color: var(--teal);
 }
 
 .mascot-spark {
   --size: clamp(86px, 10vw, 142px);
   left: 35%;
   top: 15%;
-  color: var(--gold);
-}
-
-.scroll-meter {
-  position: absolute;
-  z-index: 6;
-  left: clamp(18px, 4vw, 64px);
-  right: clamp(18px, 4vw, 64px);
-  bottom: clamp(18px, 5vh, 42px);
-  height: 3px;
-  overflow: hidden;
-  background: rgba(22, 22, 22, 0.12);
-}
-
-.scroll-meter span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: left;
+  color: var(--pink);
 }
 
 .burst-dot,
@@ -235,28 +244,30 @@ button {
   width: 12px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--dot-color, var(--red));
+  background: var(--dot-color, var(--green));
   box-shadow: 0 0 0 1px rgba(22, 22, 22, 0.08);
 }
 
 .sound-wave {
   width: 26px;
   aspect-ratio: 1;
-  border: 2px solid var(--red);
+  border: 2px solid var(--wave-color, var(--green));
   border-radius: 50%;
   opacity: 0;
 }
 
 .parade-section {
+  position: relative;
   display: flex;
-  min-height: 170vh;
+  min-height: 190vh;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(34px, 8vw, 84px);
+  justify-content: space-evenly;
+  gap: clamp(18px, 6vw, 72px);
   overflow: hidden;
+  padding-block: clamp(38px, 8vw, 96px);
   border-top: 1px solid rgba(22, 22, 22, 0.12);
   border-bottom: 1px solid rgba(22, 22, 22, 0.12);
-  background: #fff;
+  background: #FAFAFA;
 }
 
 .parade-track {
@@ -264,6 +275,7 @@ button {
   align-items: center;
   gap: clamp(34px, 7vw, 112px);
   width: max-content;
+  min-height: clamp(170px, 27vh, 290px);
   padding-inline: 8vw;
   will-change: transform;
 }
@@ -272,90 +284,14 @@ button {
   width: clamp(96px, 14vw, 210px);
   max-height: 230px;
   object-fit: contain;
-  mix-blend-mode: multiply;
   filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.11));
+  transform-origin: center;
+  will-change: transform;
 }
 
 .parade-track-two img:nth-child(odd),
 .parade-track-one img:nth-child(even) {
   width: clamp(74px, 10vw, 150px);
-}
-
-.finale-section {
-  display: grid;
-  min-height: 160vh;
-  place-items: center;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(217, 50, 50, 0.08) 0 32%, transparent 33%),
-    #fff;
-}
-
-.finale-orbit {
-  position: relative;
-  width: min(86vw, 760px);
-  aspect-ratio: 1;
-}
-
-.finale-orbit::before,
-.finale-orbit::after {
-  content: "";
-  position: absolute;
-  inset: 11%;
-  border: 1px solid rgba(22, 22, 22, 0.18);
-  border-radius: 50%;
-}
-
-.finale-orbit::after {
-  inset: 26%;
-  border-style: dashed;
-}
-
-.finale-image {
-  position: absolute;
-  width: clamp(80px, 13vw, 156px);
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.12));
-  transform-origin: center;
-}
-
-.finale-a {
-  left: 39%;
-  top: 36%;
-  width: clamp(118px, 18vw, 218px);
-}
-
-.finale-sun {
-  left: 47%;
-  top: 0;
-}
-
-.finale-tassel {
-  left: 7%;
-  top: 18%;
-}
-
-.finale-hand {
-  right: 8%;
-  top: 24%;
-}
-
-.finale-palm {
-  left: 3%;
-  bottom: 14%;
-  width: clamp(110px, 17vw, 205px);
-}
-
-.finale-megaphone {
-  right: 2%;
-  bottom: 16%;
-  width: clamp(122px, 18vw, 230px);
-}
-
-.finale-spark {
-  left: 43%;
-  bottom: 0;
 }
 
 @media (max-width: 760px) {
@@ -415,11 +351,7 @@ button {
   }
 
   .parade-section {
-    min-height: 130vh;
-  }
-
-  .finale-section {
-    min-height: 120vh;
+    min-height: 150vh;
   }
 }
 
